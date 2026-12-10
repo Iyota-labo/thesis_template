@@ -3,9 +3,17 @@
 - `abstract.typ`: 論文要旨用
 - `thesis.typ`: 論文用
 - `common.typ`: Typst共通設定
+- `fonts/`: 本文用フォントファイル
+- `image/`: 画像用フォルダ
 - `bibliography.yaml`: Hayagriva形式の参考文献一覧．  
     実際に本文で参照されたもののみ表示されます．  
     書式については[こちら](https://github.com/typst/hayagriva/blob/main/docs/file-format.md)
+
+## Preparation
+
+本テンプレートでは，ツールの管理に [mise](https://mise.jdx.dev/) を使用します．
+
+公式の[インストール方法](https://mise.jdx.dev/installing-mise.html)や，[Shell Setup](https://mise.jdx.dev/shell-setup.html)を参照してセットアップしてください．
 
 ## Usage
 
@@ -21,7 +29,14 @@
     git clone <作成したリポジトリのURL>
     ```
 
-3. クローンしたリポジトリで論文を作成
+3. miseを使用してリポジトリをセットアップ
+
+    ```sh
+    mise trust # リポジトリを信頼する
+    mise install # ツール類をインストールする
+    ```
+
+4. クローンしたリポジトリで論文を作成
 
     `abstract.typ`もしくは`thesis.typ`で本文の内容を作成  
     `bibliography.yaml`で引用元を記述  

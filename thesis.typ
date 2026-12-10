@@ -21,6 +21,12 @@
   teacher_name: teacher_name,
   student_num: student_num,
   student_name: student_name,
+  extra: [
+    #align(center, text(size: 14pt)[
+      創価大学 理工学部 \
+      情報システム工学科 卒業論文
+    ])
+  ],
 )
 
 // 目次ページ
@@ -33,6 +39,8 @@
 // 本文
 
 = 序論
+
+== 日本国憲法
 
 日本国民は、正当に選挙された国会における代表者を通じて行動し、われらとわれらの子孫のために、
 諸国民との協和による成果と、わが国全土にわたつて自由のもたらす恵沢を確保し、
@@ -66,6 +74,9 @@ $ cal(A) :=
 
 参考文献２@sample2
 
+// 本文終了
+#set heading(numbering: none)
+
 = 参考文献
 
 #bibliography(
@@ -73,3 +84,12 @@ $ cal(A) :=
   title: none,
   style: "sist02"
 )
+
+= 謝辞
+
+
+// 以下付録
+#set heading(numbering: "付録A.")
+#counter(heading).update(0)
+
+= (付録Aタイトル)

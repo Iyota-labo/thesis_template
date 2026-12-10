@@ -3,15 +3,18 @@
 ) = {
   // 全体ページ設定
   set page(
-    paper: "a4",
-    margin: (top: 20mm, bottom: 25mm, left: 20mm, right: 20mm),
+    paper: "a4", // ページサイズ
+    margin: (top: 20mm, bottom: 25mm, left: 20mm, right: 20mm), // 余白
+    numbering: "1", // ページ番号
   )
 
   // 本文テキスト設定
   set text(
-    lang: "ja",
+    lang: "ja", // 日本語用各種基本設定を適用
+    // 英字フォントに"Libertinus Serif" (Times New Roman互換フォント，typst組み込み)
+    // 日本語フォントに "BIZ UDP明朝" を指定
     font: ("Libertinus Serif", "BIZ UDMincho"),
-    size: 10.5pt,
+    size: 10.5pt, // 本文フォントサイズ
   )
 
   // 本文段落設定
@@ -19,17 +22,23 @@
     first-line-indent: (
       amount: 1em,
       all: true,
-    ),
-    spacing: 1.0em,
+    ), // 段落の最初に１文字分インデントする
+    spacing: 1.0em, // 段落間のスペース
   )
 
   // 見出しの設定
-  set heading(numbering: "1.1")
+  set heading(numbering: "1.")
   show heading: set text(
+    // 英字フォントに"Libertinus Serif" (Times New Roman互換フォント，typst組み込み)
+    // 日本語フォントに "BIZ UDPゴシック" を指定
     font: ("Libertinus Serif", "BIZ UDGothic"),
-    size: 12pt,
+    size: 12pt, // 見出しフォントサイズ
   )
   show heading: set block(below: 1.0em) // 見出しの下の空白
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    it
+  } // 最上位見出しの前で改ページする
 
   // 図表の設定
   show figure.caption: set text(size: 9pt) // 見出しのサイズ
@@ -37,6 +46,14 @@
     kind: table
   ): set figure.caption(position: top) // 表の見出し位置
   show figure: set block(above: 1.0em, below: 1.0em) // 図表の前後の空白
+
+  // コードブロック(Raw Text)の枠線設定
+  show raw.where(block: true): code => block(
+    width: 100%,
+    stroke: 0.6pt + black, // または 四方枠なら 0.6pt + black
+    inset: (y: 8pt, x: 6pt),
+    align(left, code),
+  )
 
   // 式番号
   set math.equation(numbering: "(1)")
@@ -50,12 +67,14 @@
   teacher_name: [],
   student_num: [],
   student_name: [],
+  extra: [],
   doc
 ) = {
   // タイトル設定
-  show title: set text(size: 24pt)
+  show title: set text(size: 20pt, weight: "regular")
   show title: set align(center)
 
+  extra
   v(10em)
   title[
     #thesis_title

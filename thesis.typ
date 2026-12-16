@@ -89,7 +89,7 @@ $ cal(A) :=
 
 
 // 以下付録
-#set heading(numbering: "付録A.")
+#set heading(numbering: "付録A.", supplement: "付録")
 #counter(heading).update(0)
 
 = (付録Aタイトル)

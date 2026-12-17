@@ -12,10 +12,10 @@
   title: thesis_title
 )
 
-// 共通設定
+// 共通設定を適用
 #show: conf
 
-// 表紙
+// 表紙 & 目次
 #show: cover.with(
   thesis_title: thesis_title,
   teacher_name: teacher_name,
@@ -28,13 +28,6 @@
     ])
   ],
 )
-
-// 目次ページ
-#show outline.entry.where(
-  level: 1
-): set block(above: 1.2em)
-#outline()
-#pagebreak()
 
 // 本文
 

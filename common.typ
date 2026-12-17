@@ -72,6 +72,8 @@
   extra: [],
   doc
 ) = {
+  // フッターを無効化（ページ番号を非表示）
+  set page(footer: none)
   // タイトル設定
   show title: set text(size: 20pt, weight: "regular")
   show title: set align(center)
@@ -101,6 +103,15 @@
     )
   )
 
+  set page(footer: auto) // 以降フッター（ページ番号）を表示
   pagebreak()
+
+  // 目次
+  show outline.entry.where(
+    level: 1
+  ): set block(above: 1.2em)
+  outline()
+  pagebreak()
+
   doc
 }

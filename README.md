@@ -59,4 +59,4 @@ mise preview abstract
 mise build abstract
 ```
 
-dist/abstract.pdfにPDFが出力されます．
+`dist/`にPDFが出力されます．

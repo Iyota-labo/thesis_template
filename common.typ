@@ -47,6 +47,8 @@
   ): set figure.caption(position: top) // 表の見出し位置
   show figure: set block(above: 1.0em, below: 1.0em) // 図表の前後の空白
 
+  // コードブロックの構文ハイライトを無効化（モノクロ印刷時の可読性のため）
+  set raw(theme: none)
   // コードブロック(Raw Text)の枠線設定
   show raw.where(block: true): code => block(
     width: 100%,
